@@ -186,7 +186,11 @@ if Path(CHROME).exists():
                        ("avroconvert-avatar-white.svg", product_mark(INK, SOLAR))):
         write(name, svg(1024, 1024, f'<rect width="1024" height="1024" fill="{WHITE}"/>\n  <g transform="translate(192,192) scale(6.4)">{body}</g>'))
         shot(name, OUT / name.replace(".svg", ".png"), 1024, 1024)
-    # NuGet package icon (128 px), white like the GitHub avatar (decision 27.10.2026: white backgrounds on GitHub, NuGet, Polar)
+    # NuGet package icon: dark, full bleed, same framing as DataLake, DateTimeZone and Core (decision 25.11.2026)
+    write("avroconvert-nuget-512.svg", svg(512, 512,
+          f'<rect width="512" height="512" fill="{INK}"/>\n  <g transform="translate(21,31) scale(4.7)">{product_mark(WHITE, SOLAR)}</g>'))
+    shot("avroconvert-nuget-512.svg", OUT / "avroconvert-nuget-512.png", 512, 512)
+    # white NuGet icon (decision 27.10.2026) is kept, but the package uses the navy tile
     body = (OUT / "avroconvert-avatar-white.svg").read_text().split("\n", 1)[1].rsplit("</svg>", 1)[0]
     write("_tmp.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="128" height="128">{body}</svg>')
     shot("_tmp.svg", OUT / "avroconvert-nuget-128-white.png", 128, 128)

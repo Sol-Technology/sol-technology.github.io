@@ -121,7 +121,10 @@ if Path(CHROME).exists():
     # GitHub / NuGet avatar: full-bleed square, the platform rounds it
     write("datetimezone-avatar.svg", svg(f'<rect width="1024" height="1024" fill="{INK}"/>\n  <g transform="translate(192,192) scale(6.4)">{product_mark(WHITE, SOLAR)}</g>', 1024, 1024, "0 0 1024 1024"))
     shot(OUT / "datetimezone-avatar.svg", OUT / "datetimezone-avatar.png", 1024, 1024)
-    # white avatar and NuGet icon (decision 27.10.2026: white backgrounds on GitHub, NuGet, Polar)
+    # NuGet package icon: dark, full bleed, same framing as AvroConvert, DataLake and Core (decision 25.11.2026)
+    write("datetimezone-nuget-512.svg", svg(f'<rect width="512" height="512" fill="{INK}"/>\n  <g transform="translate(21,31) scale(4.7)">{product_mark(WHITE, SOLAR)}</g>', 512, 512, "0 0 512 512"))
+    shot(OUT / "datetimezone-nuget-512.svg", OUT / "datetimezone-nuget-512.png", 512, 512)
+    # white avatar for GitHub and Polar (decision 27.10.2026); the white NuGet icon is kept but the package uses the navy tile
     white = f'<rect width="1024" height="1024" fill="{WHITE}"/>\n  <g transform="translate(192,192) scale(6.4)">{product_mark(INK, SOLAR)}</g>'
     write("datetimezone-avatar-white.svg", svg(white, 1024, 1024, "0 0 1024 1024"))
     shot(OUT / "datetimezone-avatar-white.svg", OUT / "datetimezone-avatar-white.png", 1024, 1024)

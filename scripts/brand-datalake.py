@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SolTechnology.DataLake product mark: SolTechnology chevrons outside, waves (solar) inside.
+"""SolTechnology.DataLake product mark: SolTechnology chevrons outside, stacked layers (solar) inside.
 Writes SVG into public/brand/ and, if Chrome is available, PNG rasters.
 Run after brand-final.py; the geometry and colours are the same."""
 from pathlib import Path

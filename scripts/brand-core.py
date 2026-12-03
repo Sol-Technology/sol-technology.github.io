@@ -2,7 +2,7 @@
 """SolTechnology.Core package marks: SolTechnology chevrons outside, one glyph per package inside.
 The base package uses the plain SolTechnology mark; testing kits reuse their parent's glyph with a
 lab-flask badge. Writes the concept sheet to public/brand/concepts/core/ and, with Chrome, the
-white NuGet icons to public/brand/core/<PackageId>-nuget-128-white.png."""
+navy NuGet icons to public/brand/core/<PackageId>-nuget-512.png (plus the older white 128 px ones)."""
 from pathlib import Path
 import math, subprocess
 
@@ -185,9 +185,13 @@ sheet = svg(f'<rect width="{W}" height="{H}" fill="#F1F5F9"/>\n  '
 (OUT / "core-icons-sheet.svg").write_text(sheet, encoding="utf-8")
 if Path(CHROME).exists():
     shot(OUT / "core-icons-sheet.svg", OUT / "core-icons-sheet.png", W, H)
-    # white NuGet icon per package (decision 27.10.2026: white backgrounds on GitHub, NuGet, Polar)
     for name, glyph in PACKAGES:
         package_id = name if name.startswith("SolTechnology.") else f"SolTechnology.Core.{name}"
+        # NuGet package icon: dark, full bleed, same framing as AvroConvert, DataLake and DateTimeZone (decision 25.11.2026)
+        navy = svg(f'<rect width="512" height="512" fill="{INK}"/>\n  <g transform="translate(21,31) scale(4.7)">{mark(glyph, WHITE)}</g>', 512, 512, "0 0 512 512")
+        (FINAL / f"{package_id}-nuget-512.svg").write_text(navy, encoding="utf-8")
+        shot(FINAL / f"{package_id}-nuget-512.svg", FINAL / f"{package_id}-nuget-512.png", 512, 512)
+        # white avatar and NuGet icon (decision 27.10.2026) are kept, but the packages use the navy tile
         white = f'<rect width="1024" height="1024" fill="{WHITE}"/>\n  <g transform="translate(192,192) scale(6.4)">{mark(glyph)}</g>'
         (FINAL / f"{package_id}-avatar-white.svg").write_text(svg(white, 1024, 1024, "0 0 1024 1024"), encoding="utf-8")
         tmp = FINAL / "_tmp.svg"
