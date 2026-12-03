@@ -198,4 +198,16 @@ if Path(CHROME).exists():
         tmp.write_text(svg(white, 128, 128, "0 0 1024 1024"))
         shot(tmp, FINAL / f"{package_id}-nuget-128-white.png", 128, 128)
         tmp.unlink()
+    # README logo, same layout as DataLake and DateTimeZone: white 2x PNG and a transparent dark 2x PNG for <picture>
+    LOGO_W = 460
+    for variant, chev, fg, sub, bg in (("white", INK, INK, "#5B6B7B", f'<rect width="{LOGO_W}" height="120" fill="{WHITE}"/>'),
+                                       ("dark", WHITE, WHITE, "#9FB0C0", "")):
+        logo = (f'{bg}<g transform="translate(10,10)">{mark(sol, chev)}</g>\n  '
+                f'<text x="130" y="66" font-family="{FONT}" font-size="44" font-weight="700" letter-spacing="-1.3" fill="{SOLAR}">sol'
+                f'<tspan font-weight="400" fill="{fg}">technology</tspan></text>\n  '
+                f'<text x="130" y="100" font-family="{FONT}" font-size="26" font-weight="500" fill="{sub}">/ Core</text>')
+        tmp = FINAL / "_tmp.svg"
+        tmp.write_text(svg(logo, LOGO_W * 2, 240, f"0 0 {LOGO_W} 120"))
+        shot(tmp, FINAL / f"SolTechnology.Core-logo-horizontal-{variant}.png", LOGO_W * 2, 240)
+        tmp.unlink()
 print(f"{len(PACKAGES)} marks + sheet -> {OUT}; NuGet icons -> {FINAL}")
